@@ -14,6 +14,10 @@ cloud-optimizer/
 └── README.md
 ```
 
+## Status
+
+This is a working prototype. The CEI pipeline (all twelve modules above) runs end to end on the bundled datasets in `scenarios/`. Live cloud topology discovery is not implemented yet: the AWS, Azure and GCP connectors in `backend/src/services/cloudOAuth.js` complete the OAuth flow only when real client credentials are configured, and return mock topologies either way. Real provider adapters are the most useful open contribution (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
 ## Patent Claim Cross-Reference (USPTO App. No. 19/641,446)
 
 | Patent Component (Ref#) | Implementation Module | Claim |
@@ -45,6 +49,22 @@ cd backend && npm install && npm run dev  # port 3001
 cd frontend && npm install && npm run dev  # port 3000
 ```
 
+## Tests
+
+```bash
+cd core-engine && pip install -r requirements.txt pytest && pytest tests
+```
+
 ## References
-- USPTO Non-Provisional Utility Patent Application No. 19/641,446 (priority date 63/999,378)
-- P. Pokharel, "AI Modernization in the US Air Force..." SSRN, 2025
+
+- P. Pokharel, "Evaluation of the CEI Framework: Enterprise Cloud Governance in Multi-Tier Distributed Environments," Future Technologies Conference (FTC), 2026. Code: [Centrality-Entropy-Index-FTC-2026](https://github.com/prawalpokharel/Centrality-Entropy-Index-FTC-2026)
+- P. Pokharel, "Self-Tuning Governance of the Energy-Resilience Tradeoff in GPU Cluster Scheduling," IEEE IEMCON, 2026. Code: [self-tuning-cei-scheduler](https://github.com/prawalpokharel/self-tuning-cei-scheduler)
+- USPTO Non-Provisional Utility Patent Application No. 19/641,446 (claims priority to provisional 63/999,378)
+
+## Contributing
+
+Contributions are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md) and the issues labelled `good first issue`.
+
+## License
+
+The source code is released under the [MIT License](LICENSE). The methods it implements are the subject of pending U.S. patent application No. 19/641,446.
